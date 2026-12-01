@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2학기 AI교육 수업 운영 달력 및 시간표 (ver 4.6)</title>
+    <title>2학기 AI교육 수업 운영 달력 및 시간표 (ver 4.7)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -50,7 +50,7 @@
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 flex items-center gap-2">
                         <i data-lucide="calendar" class="w-8 h-8 text-indigo-500"></i>
-                        AI교육 수업 운영 달력 & 시간표 (ver 4.5)
+                        AI교육 수업 운영 달력 & 시간표 (ver 4.7)
                     </h1>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
@@ -331,9 +331,24 @@
                 </button>
             </div>
             <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
-                <!-- ver 4.5 -->
+                <!-- ver 4.7 -->
                 <div class="border-l-2 border-indigo-500 pl-3">
-                    <h4 class="font-bold text-indigo-700">ver 4.5 <span class="text-[10px] font-normal text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 ml-1">현재 버전</span></h4>
+                    <h4 class="font-bold text-indigo-700">ver 4.7 <span class="text-[10px] font-normal text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 ml-1">현재 버전</span></h4>
+                    <ul class="list-disc list-inside mt-1.5 space-y-1 text-xs text-slate-700">
+                        <li>12월 30일 4교시 3-1반 추가수업을 12월 29일 5교시로 이동</li>
+                    </ul>
+                </div>
+                <!-- ver 4.6 -->
+                <div class="border-l-2 border-slate-300 pl-3">
+                    <h4 class="font-bold text-slate-800">ver 4.6</h4>
+                    <ul class="list-disc list-inside mt-1.5 space-y-1 text-xs text-slate-700">
+                        <li>12월 8일 5-1반 수업을 같은 날 1·4교시로 조정</li>
+                        <li>12월 8일 5-2반 수업을 12월 9일 1·2교시로 이동</li>
+                    </ul>
+                </div>
+                <!-- ver 4.5 -->
+                <div class="border-l-2 border-slate-300 pl-3">
+                    <h4 class="font-bold text-slate-800">ver 4.5</h4>
                     <ul class="list-disc list-inside mt-1.5 space-y-1 text-xs text-slate-700">
                         <li>12월 30일 1~2교시 3-2반, 3~4교시 3-1반으로 조정</li>
                         <li>12월 31일 2학년 추가수업 취소</li>
@@ -400,7 +415,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-auto py-6 no-print">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
-            <p>2026학년도 2학기 AI교육 수업 운영 달력 및 시간표 (버전 4.6)</p>
+            <p>2026학년도 2학기 AI교육 수업 운영 달력 및 시간표 (버전 4.7)</p>
         </div>
     </footer>
 
@@ -425,8 +440,8 @@
             "2026-12-22": { 1: "1-1", 2: "1-2" },
             "2026-12-23": { 1: "1-1", 2: "1-2" },
             "2026-12-28": { 1: "1-1", 2: "1-2", 3: "2-1", 4: "2-2" },
-            "2026-12-29": { 1: "1-1", 2: "1-2", 3: "2-1", 4: "2-2" },
-            "2026-12-30": { 1: "3-2", 2: "3-2", 3: "3-1", 4: "3-1" },
+            "2026-12-29": { 1: "1-1", 2: "1-2", 3: "2-1", 4: "2-2", 5: "3-1" },
+            "2026-12-30": { 1: "3-2", 2: "3-2", 3: "3-1" },
             "2027-01-04": { 2: "2-1", 3: "2-2" },
             "2027-01-05": { 1: "1-1", 2: "1-2" }
         };
@@ -951,12 +966,15 @@
                     </div>
                 `;
             } else {
-                let periods = [
+                const periods = [
                     { p: '1교시 (09:00~09:40)', val: dayData.p1 },
                     { p: '2교시 (09:50~10:30)', val: dayData.p2 },
                     { p: '3교시 (10:40~11:20)', val: dayData.p3 },
                     { p: '4교시 (11:30~12:10)', val: dayData.p4 }
                 ];
+                if (dayData.p5) {
+                    periods.push({ p: '5교시 (12:20~13:00)', val: dayData.p5 });
+                }
 
                 let pList = periods.map((item, index) => `
                     <div class="flex items-center justify-between p-2.5 rounded-xl ${item.val ? 'bg-indigo-50/50 border border-indigo-100' : 'bg-slate-50 border border-slate-100'}">
@@ -1002,13 +1020,13 @@
 
         // Export Schedule to CSV
         function exportToCSV() {
-            let csv = "\uFEFF일자,요일,1교시,2교시,3교시,4교시,비고\n";
+            let csv = "\uFEFF일자,요일,1교시,2교시,3교시,4교시,5교시,비고\n";
             scheduleDB.forEach(row => {
-                const [p1, p2, p3, p4] = [1, 2, 3, 4].map(period => {
+                const lessons = [1, 2, 3, 4, 5].map(period => {
                     const label = formatLessonLabel(row, period);
                     return label ? `="${label}"` : "";
                 });
-                csv += `"${row.date}","${row.weekday}",${p1},${p2},${p3},${p4},"${row.note}"\n`;
+                csv += `"${row.date}","${row.weekday}",${lessons.join(",")},"${row.note}"\n`;
             });
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
